@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prism</title>
+  <link rel="stylesheet" href="design/tokens.css">
+  <link rel="stylesheet" href="design/components/bundle.css">
+  <link rel="stylesheet" href="panel.css">
+  <script type="module" src="panel.mjs"></script>
+</head>
+<body>
+  <header>
+    <p class="eyebrow">이 기기에서만</p>
+    <h1>Prism</h1>
+    <p id="source" role="status">현재 탭 확인 중…</p>
+  </header>
+  <main>
+    <details>
+      <summary>기기 내 AI 준비</summary>
+      <div id="models"></div>
+      <p id="model-note" role="status">모델은 준비 버튼을 눌러야 내려받아요.</p>
+    </details>
+    <section aria-labelledby="caption-title">
+      <h2 id="caption-title">자막 브리핑</h2>
+      <p>유튜브에서 자막 스크립트를 연 뒤 가져오세요. 브리핑은 영상의 설명을 정리하며, 내용을 따로 검증하지 않아요.</p>
+      <label for="language">자막 언어</label>
+      <select id="language">
+        <option value="">언어 선택</option>
+        <option value="ko">한국어</option>
+        <option value="en">영어</option>
+      </select>
+      <div class="actions">
+        <button id="import" class="pb-btn pb-btn--primary" type="button">자막 가져오기</button>
+      </div>
+      <details>
+        <summary>자막 직접 붙여넣기</summary>
+        <label id="paste-label" for="paste">현재 영상의 자막</label>
+        <textarea id="paste" rows="5" placeholder="자막을 줄 단위로 붙여넣어 주세요."></textarea>
+        <button id="pasted" class="pb-btn pb-btn--secondary" type="button">붙여넣은 자막 사용</button>
+      </details>
+      <p id="caption-note" role="status"></p>
+      <button id="retry" class="pb-btn pb-btn--secondary" type="button" hidden>이 자막으로 브리핑 만들기</button>
+      <div id="brief"></div>
+      <button id="think" class="pb-btn pb-btn--secondary" type="button">내 생각 정리</button>
+    </section>
+    <section id="thought" aria-label="내 생각 정리" hidden></section>
+    <section aria-labelledby="record-title">
+      <h2 id="record-title">비공개 생각 기록</h2>
+      <p id="record-note" role="status"></p>
+      <div id="records"></div>
+    </section>
+  </main>
+  <dialog id="confirm">
+    <form method="dialog">
+      <h2 id="confirm-title">확인</h2>
+      <p id="confirm-message"></p>
+      <div class="actions">
+        <button value="cancel" class="pb-btn pb-btn--secondary" autofocus>취소</button>
+        <button id="confirm-action" value="yes" class="pb-btn pb-btn--primary">확인</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

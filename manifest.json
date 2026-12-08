@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Prism Extension",
+  "version": "0.1.0",
+  "description": "유튜브 자막 브리핑과 내 생각 정리. 처리와 저장은 이 기기에서만.",
+  "permissions": ["activeTab", "scripting", "sidePanel", "storage"],
+  "action": { "default_title": "Prism 열기" },
+  "background": { "service_worker": "background.js" },
+  "side_panel": { "default_path": "panel.html" },
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'"
+  }
+}
