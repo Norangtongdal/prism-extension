@@ -1,32 +1,40 @@
+[English](README.en.md)
+
 # Prism Extension
 
-A standalone Chrome side panel for briefing the current YouTube video's captions and working through Prism's three-stage reflection. No build, dependencies, Prism account, or API key required.
+지금 보고 있는 유튜브 영상의 자막으로 브리핑을 만들고, Prism의 세 단계 생각 정리를 이어 가는 크롬 사이드 패널 확장 프로그램입니다. 빌드도, 의존성도, Prism 계정도, API 키도 필요하지 않습니다.
 
-## Install and prepare
+## 설치하고 준비하기
 
-1. In desktop Chrome, open `chrome://extensions`, enable Developer mode, select **Load unpacked**, and choose this `prism-extension` directory.
-2. Open a regular YouTube video at `https://www.youtube.com/watch?v=…`. Use the **Prism** toolbar button on that tab to open the panel and grant access to the current page. If the button is hidden, find Prism in the browser's Extensions menu. Use the button again after switching tabs if Prism cannot see the video.
-3. In **기기 내 AI 준비**, check the writing model and the Korean↔English translators. Select **모델 준비** for each model needed. Each download starts only after a click; wait for **사용할 수 있어요**. Model files are managed by Chrome and may require internet access and free disk space. The extension does not upload captions or answers.
-4. Korean captions use both translators because Prism requests an English input/output session from the Prompt API. English captions do not need input translation; the briefing is still translated into Korean. Reflection uses both translators. If the models are not available, you can still answer, edit, and save locally.
+1. 데스크톱 Chrome에서 `chrome://extensions`를 열고 개발자 모드(Developer mode)를 켭니다. **Load unpacked**를 눌러 이 `prism-extension` 폴더를 고릅니다.
+2. `https://www.youtube.com/watch?v=…` 형식의 일반 유튜브 영상을 엽니다. 그 탭의 **Prism** 도구 모음 버튼을 눌러 패널을 열고 현재 페이지 접근을 허용합니다. 버튼이 보이지 않으면 브라우저 확장 프로그램 메뉴에서 Prism을 찾습니다. 탭을 바꾼 뒤 Prism이 영상을 보지 못하면 버튼을 다시 누릅니다.
+3. **기기 내 AI 준비**에서 글쓰기 모델과 한국어↔영어 번역기를 확인합니다. 필요한 모델마다 **모델 준비**를 누릅니다. 내려받기는 클릭한 뒤에만 시작되고, **사용할 수 있어요**가 뜰 때까지 기다립니다. 모델 파일은 Chrome이 관리하며, 인터넷 연결과 여유 디스크 공간이 필요할 수 있습니다. 확장 프로그램은 자막이나 답변을 업로드하지 않습니다.
+4. 한국어 자막은 번역기를 둘 다 씁니다. Prism이 Prompt API에 영어 입력·출력 세션을 요청하기 때문입니다. 영어 자막은 입력 번역이 필요 없지만, 브리핑은 그래도 한국어로 번역됩니다. 생각 정리에도 번역기를 둘 다 씁니다. 모델을 쓸 수 없어도 답을 쓰고, 고치고, 이 기기에 저장하는 일은 그대로 할 수 있습니다.
 
-See Chrome's [built-in AI requirements](https://developer.chrome.com/docs/ai/get-started), [Prompt API](https://developer.chrome.com/docs/ai/prompt-api), and [Translator API](https://developer.chrome.com/docs/ai/translator-api).
+Chrome의 [built-in AI 요구 사항](https://developer.chrome.com/docs/ai/get-started), [Prompt API](https://developer.chrome.com/docs/ai/prompt-api), [Translator API](https://developer.chrome.com/docs/ai/translator-api)를 참고합니다.
 
-## Get a briefing and write a reflection
+## 브리핑 받고 생각 정리하기
 
-1. In the YouTube video description, expand the description and select **스크립트 표시** (Show transcript). Leave the transcript open and clear any transcript search. Back in Prism, select the language shown on the transcript and click **자막 가져오기**. Prism reads the regular visible transcript, not the live captions over the player. If the panel is missing, incomplete, or unsupported, use **자막 직접 붙여넣기**, check the video identifier, and paste the relevant lines. Pasted captions are labeled as a user-selected range with line references rather than timestamps.
-2. Inspect **30초 상황 정리** and expand **자막 근거** to compare each claim with its original caption. The briefing represents what the video says, not independently verified facts. If an input is too large or any range cannot be processed, Prism withholds the whole briefing. Paste a smaller range to retry.
-3. Choose **내 생각 정리**. Pick or enter an issue, answer the second question with one keyword or free text, then answer the third with up to three keywords or free text. **잘 모르겠어요** replaces other keywords and can include one clue. **건너뛰기** opens an empty local editor without creating a record.
-4. Select **정리 보기**. Edit the draft directly. **다듬기** starts a fresh rewrite using your current edit and answers. If AI fails or you edit while it works, your text stays. The optional **댓글 초안** is a separate local editor, not a comment submitted to YouTube.
-5. **비공개로 기록하기** stores only the raw answers, edited draft, video ID/title, and save time in extension-local storage. Open **비공개 생각 기록** to view, edit, or delete a record or clear all records. Captions, translations, generated briefings, and unsaved text do not persist. Changing tab or video clears the in-memory work; save first if you want to keep it.
+1. 유튜브 영상 설명을 펼치고 **스크립트 표시**(Show transcript)를 고릅니다. 스크립트는 연 채로 두고, 스크립트 검색어는 지웁니다. Prism으로 돌아와 스크립트에 보이는 언어를 고르고 **자막 가져오기**를 누릅니다. Prism이 읽는 것은 화면에 보이는 일반 자막 스크립트이고, 플레이어 위에 뜨는 실시간 자막이 아닙니다. 패널이 없거나 일부만 읽히거나 지원하지 않는 형식이면 **자막 직접 붙여넣기**로 영상 식별자를 확인하고 해당 줄을 붙여넣습니다. 붙여넣은 자막은 타임스탬프 대신 줄 번호가 붙은 사용자 선택 범위로 표시됩니다.
+2. **30초 상황 정리**를 살피고 **자막 근거**를 펼쳐 각 주장을 원래 자막과 맞춰 봅니다. 브리핑은 영상이 말한 내용을 정리한 것이지, 따로 검증한 사실이 아닙니다. 입력이 너무 크거나 범위 하나라도 처리하지 못하면 Prism은 브리핑 전체를 내놓지 않습니다. 범위를 줄여 붙여넣고 다시 시도합니다.
+3. **내 생각 정리**를 고릅니다. 쟁점을 고르거나 직접 넣고, 두 번째 질문에는 키워드 하나 또는 자유롭게 답합니다. 세 번째 질문에는 키워드 세 개까지 또는 자유롭게 답합니다. **잘 모르겠어요**를 고르면 다른 키워드가 지워지고 단서 하나를 함께 고를 수 있습니다. **건너뛰기**는 기록을 만들지 않고 빈 로컬 편집기를 엽니다.
+4. **정리 보기**를 누릅니다. 초안은 직접 고칩니다. **다듬기**는 지금 고친 글과 답변으로 새 초안을 처음부터 다시 만듭니다. AI가 실패하거나 새로 만드는 중에 글을 고쳐도 쓰던 글은 남습니다. **이 정리로 댓글 초안 쓰기**로 여는 댓글 초안은 별도의 로컬 편집기이고, 유튜브에 올리는 댓글이 아닙니다.
+5. **비공개로 기록하기**는 답변 원문, 고친 초안, 영상 ID와 제목, 저장 시각만 확장 프로그램 로컬 저장소에 넣습니다. **비공개 생각 기록**에서 기록을 보고, 고치고, 지우거나 전부 지웁니다. 자막, 번역, 만들어진 브리핑, 저장하지 않은 글은 남지 않습니다. 탭이나 영상을 바꾸면 메모리에 있던 작업이 지워지므로, 남기고 싶으면 먼저 저장합니다.
 
-## Verification
+## 검증
 
 ```sh
 node --test tests/*.test.mjs
 ```
 
-The tests use caption DOM fixtures, model doubles, and in-memory storage. They cover the permission contract, caption states and timestamps, all-range briefing input, citation and shape checks, model failure, answer branching, stale work, and record operations.
+테스트는 자막 DOM 픽스처, 모델 대역(double), 메모리 저장소를 씁니다. 권한 계약, 자막 상태와 타임스탬프, 전체 범위 브리핑 입력, 인용과 형식 검사, 모델 실패, 답변 분기, 오래된 작업, 기록 연산을 다룹니다.
 
-Using existing Chromium 159, the unpacked extension registered its toolbar panel behavior. The extension page passed the manual three-stage workflow, fallback draft, failed refinement preserving edits, and local save/reopen/edit/delete. Both system color schemes were exercised. Separately, the collector read 174 timestamped rows from a real YouTube transcript in headed Chromium after opening it through the YouTube UI; that check did not exercise the toolbar's `activeTab` grant. The installed Google Chrome reported `158.0.8127.88`; the unpacked panel was verified in Chromium, not in Google Chrome. In the Chromium extension page and in a secure YouTube tab in installed Chrome, the Prompt API reported `unavailable` and both Korean translator directions reported `downloadable`. No models were downloaded. Live Korean generation/refinement and activeTab-mediated same-tab navigation remain to be verified on a device with the models ready.
+기존 Chromium 159에서 압축해제한 확장 프로그램이 도구 모음 패널 동작을 등록했습니다. 확장 프로그램 페이지에서는 세 단계 흐름, 대체 초안, 실패해도 고친 글이 남는 다듬기, 로컬 저장·다시 열기·고치기·지우기를 직접 확인했습니다. 시스템 색상 모드도 두 가지를 모두 확인했습니다.
 
-Panel styling uses local ParadoxBox assets at `06c6b4c`. It uses system font fallbacks and does not load external assets.
+따로, 수집기는 유튜브 UI로 스크립트를 연 뒤 헤디드 Chromium에서 실제 유튜브 자막의 타임스탬프 행 174개를 읽었습니다. 이 확인은 도구 모음의 `activeTab` 권한 부여를 거치지 않았습니다.
+
+설치된 Google Chrome은 `158.0.8127.88`을 보고했습니다. 압축해제한 패널은 Chromium에서 확인했고 Google Chrome에서는 확인하지 않았습니다. Chromium 확장 프로그램 페이지와 설치된 Chrome의 보안 유튜브 탭에서 Prompt API는 `unavailable`, 한국어 번역기 두 방향은 `downloadable`을 보고했습니다. 모델은 하나도 내려받지 않았습니다. 실제 한국어 생성과 다듬기, `activeTab`을 거친 같은 탭 이동은 모델을 준비한 기기에서 아직 확인해야 합니다.
+
+## 화면 스타일
+
+패널 스타일은 `06c6b4c` 시점의 로컬 ParadoxBox 자산을 씁니다. 시스템 글꼴 대체를 쓰고, 외부 자산은 불러오지 않습니다.
