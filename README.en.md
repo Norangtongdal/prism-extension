@@ -43,4 +43,10 @@ Panel styling uses local ParadoxBox assets at `06c6b4c`. It uses system font fal
 
 ## License
 
-The source code in this repository is licensed under the [Apache License 2.0](LICENSE). The copyright notice is `Copyright 2026 NorangTongDal`; the contributor list and attribution notice are in [NOTICE](NOTICE). Third-party software and content remain under their own licenses.
+The source code in this repository is licensed under the [Apache License 2.0](LICENSE). The copyright notice is `Copyright 2026 NorangTongDal`; the contributor list and attribution notice are in [NOTICE](NOTICE). CSS and design-token files count as source code.
+
+The license covers source code only. Prism and NorangTongDal characters, logos and design assets are not covered, including assets added to this repository later or distributed by other Prism repositories. They are Copyright 2026 NorangTongDal, all rights reserved: not licensed under the Apache License 2.0, with no right to copy, modify or redistribute them.
+
+Third-party software and content remain under their own licenses.
+
+Section 6 of the Apache License 2.0 grants no rights to trade names, trademarks, service marks or product names. Having this repository does not give you the right to present "Prism" or "NorangTongDal" names or logos as your own.
