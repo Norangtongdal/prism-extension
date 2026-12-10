@@ -40,3 +40,7 @@ In the Chromium extension page and in a secure YouTube tab in installed Chrome, 
 ## Panel styling
 
 Panel styling uses local ParadoxBox assets at `06c6b4c`. It uses system font fallbacks and does not load external assets.
+
+## License
+
+The source code in this repository is licensed under the [Apache License 2.0](LICENSE). The copyright notice is `Copyright 2026 NorangTongDal`; the contributor list and attribution notice are in [NOTICE](NOTICE). Third-party software and content remain under their own licenses.

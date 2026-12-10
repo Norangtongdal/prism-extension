@@ -38,3 +38,7 @@ node --test tests/*.test.mjs
 ## 화면 스타일
 
 패널 스타일은 `06c6b4c` 시점의 로컬 ParadoxBox 자산을 씁니다. 시스템 글꼴 대체를 쓰고, 외부 자산은 불러오지 않습니다.
+
+## 라이선스
+
+이 저장소의 소스 코드는 [Apache License 2.0](LICENSE)으로 배포한다. 저작권 표기는 `Copyright 2026 NorangTongDal`이고, 기여자 목록과 고지는 [NOTICE](NOTICE)에 있다. 제3자 소프트웨어와 콘텐츠는 각 권리자의 라이선스를 따른다.
